@@ -1,0 +1,43 @@
+CREATE TABLE AppOrders (
+    order_id INT PRIMARY KEY,
+    customer_name VARCHAR(50),
+    amount DECIMAL(10,2),
+    order_date DATE
+);
+CREATE TABLE InStoreOrders (
+    order_id INT PRIMARY KEY,
+    customer_name VARCHAR(50),
+    amount DECIMAL(10,2),
+    order_date DATE
+);
+INSERT INTO AppOrders VALUES
+(101, 'Amit', 450.00, '2026-07-01'),
+(102, 'Sneha', 320.00, '2026-07-02'),
+(103, 'Rahul', 500.00, '2026-07-03');
+INSERT INTO InStoreOrders VALUES
+(201, 'Priya', 280.00, '2026-07-01'),
+(202, 'Rahul', 500.00, '2026-07-02'),
+(203, 'Karan', 650.00, '2026-07-03');
+SELECT customer_name
+FROM AppOrders UNION
+SELECT customer_name
+FROM InStoreOrders;
+SELECT
+    order_id,
+    customer_name,
+    amount,
+    order_date
+FROM AppOrders UNION ALL
+SELECT
+    order_id,
+    customer_name,
+    amount,
+    order_date
+FROM InStoreOrders;
+INSERT INTO AppOrders VALUES
+(104, 'Priya', 600.00, '2026-07-04');
+SELECT customer_name
+FROM AppOrders
+UNION
+SELECT customer_name
+FROM InStoreOrders;
